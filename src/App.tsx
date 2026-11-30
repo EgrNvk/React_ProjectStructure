@@ -29,11 +29,15 @@ function App() {
     )
   })
 
+  const prices = visibleProducts.map((product) => product.price)
+  const minPrice = prices.length > 0 ? String(Math.min(...prices)) : ''
+  const maxPrice = prices.length > 0 ? String(Math.max(...prices)) : ''
+  
   return (
     <div className="app">
       <Header />
       <div className="app-body">
-        <Filters onApply={setFilters} />
+        <Filters onApply={setFilters} minPrice={minPrice} maxPrice={maxPrice} />
         <Catalog products={visibleProducts} />
       </div>
       <Footer />

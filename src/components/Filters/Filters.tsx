@@ -18,9 +18,11 @@ const filterGroups = [
 
 type FiltersProps = {
   onApply: (filters: FilterValues) => void
+  minPrice: string
+  maxPrice: string
 }
 
-function Filters({ onApply }: FiltersProps) {
+function Filters({ onApply, minPrice, maxPrice }: FiltersProps) {
   const [openGroups, setOpenGroups] = useState<string[]>([
     PRICE_GROUP,
     ...filterGroups.filter((group) => group.options.length > 0).map((group) => group.title),
@@ -79,8 +81,8 @@ function Filters({ onApply }: FiltersProps) {
                 Від
                 <input
                   className="filters-price-input"
-                  type="number"
-                  value={priceFrom}
+                  type="text"
+                  value={priceFrom !== '' ? priceFrom : minPrice}
                   onChange={(event) => setPriceFrom(event.target.value)}
                 />
               </label>
@@ -88,8 +90,8 @@ function Filters({ onApply }: FiltersProps) {
                 До
                 <input
                   className="filters-price-input"
-                  type="number"
-                  value={priceTo}
+                  type="text"
+                  value={priceTo !== '' ? priceTo : maxPrice}
                   onChange={(event) => setPriceTo(event.target.value)}
                 />
               </label>
