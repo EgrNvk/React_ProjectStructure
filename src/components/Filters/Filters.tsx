@@ -8,7 +8,7 @@ const PRICE_GROUP = 'Ціна'
 const filterGroups = [
   { title: 'Тип', options: [] },
   { title: 'Відвантаження', options: [] },
-  { title: 'Бренд', options: [] },
+  { title: 'Бренд', options: ['Apple'] },
   { title: "Об'єм накопичувача", options: ['256GB', '512GB', '1TB'] },
   { title: 'Навігація', options: [] },
   { title: 'Формат SIM-карти', options: ['eSim'] },
