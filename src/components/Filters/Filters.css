@@ -12,15 +12,15 @@
 }
 
 .filters-item {
-  display: flex;
-  align-items: center;
   padding: 24px;
   border-bottom: 1px solid #e7e8ea;
   font-size: 14px;
   line-height: 20px;
 }
 
-.filters-title {
+.filters-header {
+  display: flex;
+  align-items: center;
   cursor: pointer;
 }
 
@@ -28,6 +28,56 @@
   width: 21px;
   height: 26px;
   background: url('../../assets/expander.webp') no-repeat 50% 8px;
+  transition: 0.3s;
+}
+
+.filters-arrow-open {
+  transform: rotate(90deg);
+}
+
+.filters-price {
+  display: flex;
+  margin-top: 18px;
+}
+
+.filters-price-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 5px;
+  line-height: 21px;
+}
+
+.filters-price-input {
+  width: 68px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid #e7e8ea;
+  border-radius: 4px;
+  color: #888;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.filters-options {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.filters-option {
+  padding-bottom: 12px;
+  line-height: 21px;
+}
+
+.filters-option:last-child {
+  padding-bottom: 0;
+}
+
+.filters-option-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   cursor: pointer;
 }
 

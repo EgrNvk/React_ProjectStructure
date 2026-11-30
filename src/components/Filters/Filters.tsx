@@ -1,31 +1,130 @@
+import { useState } from 'react'
+import { products } from '../../data/products'
+import type { FilterValues } from '../../App'
 import './Filters.css'
 
-const filterTypes = [
-  'Ціна',
-  'Тип',
-  'Відвантаження',
-  'Бренд',
-  "Об'єм накопичувача",
-  'Навігація',
-  'Формат SIM-карти',
-  'Основна камера',
-  'Колір',
+const PRICE_GROUP = 'Ціна'
+
+const filterGroups = [
+  { title: 'Тип', options: [] },
+  { title: 'Відвантаження', options: [] },
+  { title: 'Бренд', options: [] },
+  { title: "Об'єм накопичувача", options: ['256GB', '512GB', '1TB'] },
+  { title: 'Навігація', options: [] },
+  { title: 'Формат SIM-карти', options: ['eSim'] },
+  { title: 'Основна камера', options: [] },
+  { title: 'Колір', options: ['Black', 'Burgundy', 'Glacier', 'Silver'] },
 ]
 
-function Filters() {
+type FiltersProps = {
+  onApply: (filters: FilterValues) => void
+}
+
+function Filters({ onApply }: FiltersProps) {
+  const [openGroups, setOpenGroups] = useState<string[]>([
+    PRICE_GROUP,
+    ...filterGroups.filter((group) => group.options.length > 0).map((group) => group.title),
+  ])
+  const [priceFrom, setPriceFrom] = useState('')
+  const [priceTo, setPriceTo] = useState('')
+  const [selected, setSelected] = useState<Record<string, string[]>>({})
+
+  const toggleGroup = (title: string) => {
+    setOpenGroups(
+      openGroups.includes(title)
+        ? openGroups.filter((group) => group !== title)
+        : [...openGroups, title],
+    )
+  }
+
+  const toggleOption = (title: string, option: string) => {
+    const current = selected[title] ?? []
+    setSelected({
+      ...selected,
+      [title]: current.includes(option)
+        ? current.filter((value) => value !== option)
+        : [...current, option],
+    })
+  }
+
+  const countProducts = (option: string) =>
+    products.filter((product) => product.name.includes(option)).length
+
+  const handleShow = () => {
+    onApply({ priceFrom, priceTo, selected })
+  }
+
+  const handleReset = () => {
+    setPriceFrom('')
+    setPriceTo('')
+    setSelected({})
+    onApply({ priceFrom: '', priceTo: '', selected: {} })
+  }
+
+  const renderHeader = (title: string) => (
+    <div className="filters-header" onClick={() => toggleGroup(title)}>
+      <span className="filters-title">{title}</span>
+      <span className={openGroups.includes(title) ? 'filters-arrow filters-arrow-open' : 'filters-arrow'}></span>
+    </div>
+  )
+
   return (
     <aside className="filters">
       <ul className="filters-list">
-        {filterTypes.map((title) => (
-          <li className="filters-item" key={title}>
-            <span className="filters-title">{title}</span>
-            <span className="filters-arrow"></span>
+        <li className="filters-item">
+          {renderHeader(PRICE_GROUP)}
+          {openGroups.includes(PRICE_GROUP) && (
+            <div className="filters-price">
+              <label className="filters-price-label">
+                Від
+                <input
+                  className="filters-price-input"
+                  type="number"
+                  value={priceFrom}
+                  onChange={(event) => setPriceFrom(event.target.value)}
+                />
+              </label>
+              <label className="filters-price-label">
+                До
+                <input
+                  className="filters-price-input"
+                  type="number"
+                  value={priceTo}
+                  onChange={(event) => setPriceTo(event.target.value)}
+                />
+              </label>
+            </div>
+          )}
+        </li>
+        {filterGroups.map((group) => (
+          <li className="filters-item" key={group.title}>
+            {renderHeader(group.title)}
+            {openGroups.includes(group.title) && group.options.length > 0 && (
+              <ul className="filters-options">
+                {group.options.map((option) => (
+                  <li className="filters-option" key={option}>
+                    <label className="filters-option-label">
+                      <input
+                        type="checkbox"
+                        checked={selected[group.title]?.includes(option) ?? false}
+                        onChange={() => toggleOption(group.title, option)}
+                      />
+                      {option} ({countProducts(option)})
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            )}
           </li>
         ))}
       </ul>
       <div className="filters-controls">
-        <button className="filters-button filters-button-show">Показати</button>
-        <button className="filters-button filters-button-reset">Скинути</button>
+        <button className="filters-button filters-button-show" onClick={handleShow}>
+          Показати
+        </button>
+        <button className="filters-button filters-button-reset" onClick={handleReset}>
+          Скинути
+        </button>
       </div>
     </aside>
   )

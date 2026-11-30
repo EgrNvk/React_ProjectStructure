@@ -1,10 +1,14 @@
-import { products } from '../../data/products'
+import type { Product } from '../../data/products'
 import ProductCard from './ProductCard/ProductCard'
 import './Catalog.css'
 
 const sortOptions = ['по популярності', 'по збільшенню ціни', 'по зменшенню ціни', 'нові зверху']
 
-function Catalog() {
+type CatalogProps = {
+  products: Product[]
+}
+
+function Catalog({ products }: CatalogProps) {
   return (
     <main className="catalog">
       <div className="catalog-sort">
